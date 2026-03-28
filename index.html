@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+/* Центр */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+/* Серце */
+.heart {
+    font-size: 80px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.heart:hover {
+    transform: scale(1.2);
+}
+
+/* Питання */
+.text {
+    opacity: 0;
+    transition: 1s;
+    text-align: center;
+}
+
+.show {
+    opacity: 1;
+}
+
+/* Кнопки */
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+}
+
+/* Другий екран */
+.page2 {
+    display: none;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+}
+
+.page2 img {
+    width: 260px;
+    border-radius: 20px;
+}
+
+/* Ефект печатання */
+.love-text {
+    font-size: 22px;
+    max-width: 400px;
+    border-right: 2px solid white;
+    white-space: pre-wrap;
+    overflow: hidden;
+}
+</style>
+
+</head>
+<body>
+
+<!-- ПЕРШИЙ ЕКРАН -->
+<div id="page1" class="center">
+
+    <div class="heart" onclick="showText()">❤️</div>
+
+    <div id="text" class="text">
+        <h2>ти знаєш шо я тебе люблю?</h2>
+
+        <div class="buttons">
+            <button onclick="goNext()">Так ❤️</button>
+            <button id="noBtn" onmouseover="moveBtn()">Ні 😅</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- ДРУГИЙ ЕКРАН -->
+<div id="page2" class="page2">
+
+    <img src="photo.jpg">
+
+    <div id="typedText" class="love-text"></div>
+
+</div>
+
+<script>
+function showText() {
+    document.getElementById("text").classList.add("show");
+}
+
+/* Перехід */
+function goNext() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "flex";
+    startTyping();
+}
+
+/* Кнопка "Ні" тікає */
+function moveBtn() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 80 + "%";
+    btn.style.top = Math.random() * 80 + "%";
+}
+
+/* Текст */
+const text = "Звісно знаєш сонце моє, я тебе люблю так як ти любиш мене, мені тяжко не думати про тебе весь час, я тебе обожнюю, я стараюсь кожен раз при зустрічі робити приємні солодкі сюрпризи, а якщо мене немає поруч я стараюсь писати і показувати що не забуваю тебе, ти моя найрідніше, ти моя найдорожча. Люблю тебе ❤️";
+
+let i = 0;
+
+function startTyping() {
+    const el = document.getElementById("typedText");
+
+    const interval = setInterval(() => {
+        el.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+            clearInterval(interval);
+        }
+    }, 40);
+}
+</script>
+
+</body>
+</html>
